@@ -3,7 +3,7 @@
 <button class="btn g" style="width:100%" onclick="go()">Sign Up</button><p style="text-align:center"><a style="color:#4af" href="index.html">Back to app login</a></p><div id="e" style="color:#f66"></div></div></div>
 <script>function go(){var q=function(i){return document.getElementById(i).value},u=q('u').trim(),p=q('p'),e=document.getElementById('e');
 if(!/^\d\d\/\d\d\/\d{4}$/.test(q('b')))return e.textContent='Enter birthday as MM/DD/YYYY';
-if(!/^[A-Za-z0-9_]{3,20}$/.test(u))return e.textContent='Username: 3-20 letters, numbers or _';
+if(['claude','jerron','ron'].indexOf(u.toLowerCase())>-1)return e.textContent='That username is reserved';if(!/^[A-Za-z0-9_]{3,20}$/.test(u))return e.textContent='Username: 3-20 letters, numbers or _';
 if(p.length<8||p!=q('c'))return e.textContent='Passwords must match (min 8 characters)';
 var d=JSON.parse(localStorage.getItem('rexon')||'{"users":{}}');if(d.users[u.toLowerCase()])return e.textContent='Username already taken';
-d.users[u.toLowerCase()]={name:u,pw:p,robux:100};localStorage.setItem('rexon',JSON.stringify(d));location.href='index.html'}</script></body></html>
+d.users[u.toLowerCase()]={name:u,pw:p,robux:100,ts:Date.now()};localStorage.setItem('rexon',JSON.stringify(d));location.href='index.html'}</script></body></html>
