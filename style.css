@@ -1,0 +1,38 @@
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent;user-select:none}
+html,body{margin:0;height:100%;background:#1b1d20;color:#fff;font-family:Arial,Helvetica,sans-serif;overscroll-behavior:none;touch-action:manipulation}
+svg{fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+#top{position:fixed;top:0;left:0;right:0;height:48px;background:#232527;display:flex;align-items:center;padding:0 12px;z-index:5}
+#top b{flex:1;text-align:center;font-size:17px}#top .s{width:80px}#top .rb{width:80px;text-align:right;color:#02b757;font-size:13px}
+#top button{width:80px;background:none;border:0;color:#fff;text-align:left;font-size:20px}
+#main{position:fixed;top:48px;bottom:56px;left:0;right:0;overflow:auto;padding:12px}
+#nav{position:fixed;bottom:0;left:0;right:0;height:56px;background:#232527;display:flex;z-index:5}
+#nav button{flex:1;background:none;border:0;color:#9a9ca0;font-size:10px}
+#nav button.on{color:#fff}#nav svg{width:24px;height:24px;display:block;margin:0 auto 2px}
+.card{background:#2b2d31;border-radius:6px;padding:12px;margin-bottom:12px}
+h3{margin:0 0 8px}
+.btn{background:#335fff;color:#fff;border:0;padding:11px 16px;font-weight:bold;border-radius:5px;font-size:14px}
+.btn.g{background:#02b757}.btn.r{background:#d33}.btn.o{background:none;border:1px solid #bbb}
+input,select{width:100%;padding:11px;margin:4px 0;border:1px solid #555;background:#1b1d20;color:#fff;border-radius:4px;user-select:text}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.tile{background:#2b2d31;border-radius:6px;text-align:center;padding:6px;font-size:12px}
+.th{height:80px;border-radius:4px;margin-bottom:4px;background:#3a3d42}
+.tabs{display:flex;background:#2b2d31;margin-bottom:10px}.tabs div{flex:1;text-align:center;padding:10px 0;font-size:13px;color:#aaa}.tabs .on{color:#fff;border-bottom:3px solid #fff}
+.role{background:#d33;font-size:10px;padding:1px 5px;margin-left:5px;border-radius:3px}
+.row{display:flex;align-items:center;gap:10px;padding:8px 0;border-bottom:1px solid #3a3d42}.row span{flex:1}
+#login,#modal{position:fixed;inset:0;z-index:40}
+#login{background:#1b1d20;padding:24px;text-align:center;overflow:auto}#login img{width:170px}#login .card{max-width:340px;margin:12px auto;text-align:left}
+#modal{display:none;background:rgba(0,0,0,.6);align-items:center;justify-content:center}
+#mb{background:#2b2d31;width:82%;max-width:340px;padding:18px;border-radius:8px;text-align:center}#mb .btn{margin:4px}
+#pv{width:100%;height:46vh;display:block;touch-action:none;background:radial-gradient(#4a4c50,#1b1d20)}
+#game{position:fixed;inset:0;background:#6cb8ff;z-index:20;display:none;touch-action:none}
+#game canvas{width:100%;height:100%;display:block}
+#joy{position:absolute;left:5vw;bottom:8vh;width:120px;height:120px;border-radius:50%;background:rgba(255,255,255,.2);touch-action:none}
+#knob{position:absolute;left:40px;top:40px;width:40px;height:40px;border-radius:50%;background:rgba(255,255,255,.55)}
+#jump{position:absolute;right:6vw;bottom:10vh;width:76px;height:76px;border-radius:50%;background:rgba(255,255,255,.3);border:2px solid rgba(255,255,255,.6);touch-action:none;color:#fff}
+#gtop{position:absolute;top:6px;left:6px;display:flex;gap:6px}#gtop button{width:40px;height:40px;background:rgba(0,0,0,.5);border:0;border-radius:6px;color:#fff}
+#chatlog{position:absolute;left:6px;top:54px;width:38%;max-height:35%;overflow:hidden;font-size:12px;text-shadow:1px 1px #000;pointer-events:none}
+#ci{position:absolute;left:52px;top:8px;width:40%;display:none}
+#menu{position:absolute;inset:6% 12%;background:rgba(25,25,28,.95);display:none;overflow:auto;padding:10px}
+#rot{position:fixed;inset:0;background:#000;z-index:50;display:none;align-items:center;justify-content:center;text-align:center}
+@media(orientation:portrait){#game.on~#rot{display:flex}}
+#load{position:fixed;inset:0;background:#232527;z-index:45;display:none;align-items:center;justify-content:center;flex-direction:column}

@@ -1,0 +1,26 @@
+# Put this file at .github/workflows/build-apk.yml in your repo, then run it from the Actions tab.
+name: Build Rexon APK
+on: [push, workflow_dispatch]
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: {node-version: 20}
+      - uses: actions/setup-java@v4
+        with: {distribution: temurin, java-version: 17}
+      - name: Build
+        run: |
+          npm install three@0.128.0
+          mkdir www
+          cp index.html signup.html style.css app.js game.js manifest.json logo.png www/
+          cp node_modules/three/build/three.min.js www/
+          npm install
+          npx cap add android
+          npx cap sync android
+          sed -i 's/<activity /<activity android:screenOrientation="sensorLandscape" /' android/app/src/main/AndroidManifest.xml
+          sed -i 's#</style>#<item name="android:windowFullscreen">true</item></style>#' android/app/src/main/res/values/styles.xml || true
+          cd android && chmod +x gradlew && ./gradlew assembleDebug
+      - uses: actions/upload-artifact@v4
+        with: {name: Rexon-APK, path: android/app/build/outputs/apk/debug/app-debug.apk}

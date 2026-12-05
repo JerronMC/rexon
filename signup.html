@@ -1,0 +1,9 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Rexon - Sign Up</title><link rel="stylesheet" href="style.css"></head><body><div id="login"><img src="logo.png"><div class="card"><h3>Sign Up and Start Having Fun!</h3>
+<input id="b" placeholder="Birthday (MM/DD/YYYY)"><input id="u" placeholder="Username (don't use your real name)" autocapitalize="off"><input id="p" type="password" placeholder="Password (minimum length 8)"><input id="c" type="password" placeholder="Confirm Password"><select id="g"><option>Male</option><option>Female</option></select>
+<button class="btn g" style="width:100%" onclick="go()">Sign Up</button><p style="text-align:center"><a style="color:#4af" href="index.html">Back to app login</a></p><div id="e" style="color:#f66"></div></div></div>
+<script>function go(){var q=function(i){return document.getElementById(i).value},u=q('u').trim(),p=q('p'),e=document.getElementById('e');
+if(!/^\d\d\/\d\d\/\d{4}$/.test(q('b')))return e.textContent='Enter birthday as MM/DD/YYYY';
+if(!/^[A-Za-z0-9_]{3,20}$/.test(u))return e.textContent='Username: 3-20 letters, numbers or _';
+if(p.length<8||p!=q('c'))return e.textContent='Passwords must match (min 8 characters)';
+var d=JSON.parse(localStorage.getItem('rexon')||'{"users":{}}');if(d.users[u.toLowerCase()])return e.textContent='Username already taken';
+d.users[u.toLowerCase()]={name:u,pw:p,robux:100};localStorage.setItem('rexon',JSON.stringify(d));location.href='index.html'}</script></body></html>
