@@ -14,7 +14,7 @@ jobs:
         run: |
           npm install three@0.128.0
           mkdir www
-          cp index.html signup.html style.css app.js game.js manifest.json logo.png www/
+          cp index.html signup.html style.css data.js app.js game.js studio.js manifest.json logo.png www/
           cp node_modules/three/build/three.min.js www/
           npm install
           npx cap add android
